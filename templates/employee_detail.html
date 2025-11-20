@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Employee Details</h1>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <h3>{{ employee.name }} (ID: {{ employee.id }})</h3>
+    <p><strong>Email:</strong> {{ employee.email }}</p>
+    <p><strong>Department:</strong> {{ employee.department }}</p>
+    <p><strong>Role:</strong> {{ employee.role }}</p>
+    <p><strong>Joining Date:</strong> {{ employee.joining_date }}</p>
+    <p><strong>Status:</strong> {{ employee.status }}</p>
+  </div>
+</div>
+
+<h3>Attendance Records</h3>
+<table class="table table-sm table-striped mb-4">
+  <thead>
+    <tr><th>Date</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    {% for att in employee.attendances %}
+    <tr>
+      <td>{{ att.date }}</td>
+      <td>{{ att.status }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="2">No attendance records.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h3>Contributions</h3>
+<table class="table table-sm table-striped">
+  <thead>
+    <tr><th>Date</th><th>Description</th><th>Hours Spent</th></tr>
+  </thead>
+  <tbody>
+    {% for c in employee.contributions %}
+    <tr>
+      <td>{{ c.date }}</td>
+      <td>{{ c.description }}</td>
+      <td>{{ c.hours_spent or "-" }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="3">No contributions.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

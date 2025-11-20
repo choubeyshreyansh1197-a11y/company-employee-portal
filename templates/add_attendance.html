@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Add Attendance</h1>
+
+<form method="POST">
+  <div class="mb-3">
+    <label class="form-label">Employee</label>
+    <select name="employee_id" class="form-select" required>
+      <option value="">-- Select Employee --</option>
+      {% for emp in employees %}
+      <option value="{{ emp.id }}">{{ emp.name }} (ID: {{ emp.id }})</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Date</label>
+    <input type="date" name="date" class="form-control" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Status</label>
+    <select name="status" class="form-select" required>
+      <option value="Present">Present</option>
+      <option value="Absent">Absent</option>
+      <option value="Leave">Leave</option>
+    </select>
+  </div>
+
+  <button type="submit" class="btn btn-success">Save</button>
+  <a href="{{ url_for('employees') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

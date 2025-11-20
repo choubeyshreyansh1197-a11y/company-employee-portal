@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="mb-4">Dashboard</h1>
+
+<div class="row mb-4">
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <h5>Total Employees</h5>
+        <h2>{{ total_employees }}</h2>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <h5>Total Attendance Records</h5>
+        <h2>{{ total_attendance }}</h2>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <h5>Total Contributions</h5>
+        <h2>{{ total_contributions }}</h2>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h3>Recently Added Employees</h3>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>ID</th><th>Name</th><th>Department</th><th>Role</th><th>Joining Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for emp in recent_employees %}
+    <tr>
+      <td>{{ emp.id }}</td>
+      <td><a href="{{ url_for('employee_detail', employee_id=emp.id) }}">{{ emp.name }}</a></td>
+      <td>{{ emp.department }}</td>
+      <td>{{ emp.role }}</td>
+      <td>{{ emp.joining_date }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
